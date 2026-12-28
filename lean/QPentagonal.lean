@@ -1,0 +1,14 @@
+import QPentagonal.Basic
+import QPentagonal.Dixon
+import QPentagonal.Connection
+import QPentagonal.Connection2
+import QPentagonal.Auxiliary
+import QPentagonal.TheoremA
+import QPentagonal.TheoremB
+import QPentagonal.Jackson
+import QPentagonal.Instances
+import QPentagonal.Main
+import QPentagonal.Corollary
+import QPentagonal.QPoly
+import QPentagonal.Shift
+import QPentagonal.Franel

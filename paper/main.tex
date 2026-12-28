@@ -1,0 +1,371 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{array}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\qb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+\newcommand{\qm}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{q}}
+\newcommand{\poch}[2]{(#1;q)_{#2}}
+
+\title[A $z$-deformation of the $q$-Dixon identity]{A $z$-deformation of the $q$-Dixon identity\\ and finite pentagonal number identities}
+\author{[Author]}
+\date{Draft, \today}
+
+\begin{document}
+\begin{abstract}
+We insert a free parameter $z$ into the symmetric $q$-Dixon sum with the pentagonal weight $(-1)^jq^{j(3j-1)/2}$. The result expands in the Askey--Wilson type basis $(z;q)_m(q/z;q)_m$, and its coefficients are $q$-multinomial coefficients:
+\[
+\sum_j(-1)^jq^{\frac{j(3j-1)}2}z^j\qb{a+b}{a+j}\qb{b+c}{b+j}\qb{c+a}{c+j}
+=\sum_{m}q^{m^2}\qm{a+b+c-m}{2m,\,a-m,\,b-m,\,c-m}(z;q)_m(q/z;q)_m .
+\]
+At $z=1$ this is the $q$-Dixon identity. In the limit $c\to\infty$ it evaluates the finite pentagonal sums $\sum_j(-1)^jq^{j(3j-1)/2+sj}\qb{n}{k-j}\qb{n}{k+j}$ for every integer $s$. This contains a known finite form of Euler's pentagonal number theorem ($s=0$) and a conjecture of Cigler posted on MathOverflow ($s=-1$). We prove an analogous expansion for the ``half-integer centred'' sum $\sum_j(-1)^jq^{j(3j-1)/2}z^j\qb{a+b+1}{a+j}\qb{b+c+1}{b+j}\qb{c+a+1}{c+j}$. We also show that every other choice of integer shifts reduces to these two identities through contiguous relations. All proofs rest on Jackson's terminating ${}_6\phi_5$ summation. As $q\to1$ we obtain, among other things, the formula
+$\sum_k\binom Nk^3=(1+\varepsilon)\sum_m 4^m\frac{(\lfloor 3N/2\rfloor-m)!}{(2m+\varepsilon)!\,(\lfloor N/2\rfloor-m)!^3}$ with $\varepsilon=N\bmod 2$ for the Franel numbers.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Throughout, $(x;q)_m=\prod_{i=0}^{m-1}(1-xq^i)$, $(q)_m=(q;q)_m$, and $\qb nk=\frac{(q)_n}{(q)_k(q)_{n-k}}$ for $0\le k\le n$, while $\qb nk=0$ otherwise. For nonnegative integers $k_0,\dots,k_r$ with $k_0+\dots+k_r\le n$ we write
+\[
+\qm{n}{k_0,\dots,k_r}=\frac{(q)_n}{(q)_{k_0}\cdots(q)_{k_r}\,(q)_{n-k_0-\cdots-k_r}} .
+\]
+This is a $q$-multinomial coefficient with an implicit last part $n-\sum k_i$, and it lies in $\mathbb N[q]$. It is understood to be $0$ if some $k_i<0$.
+
+\subsection*{Background}
+The following finite form of Euler's pentagonal number theorem was obtained by Warnaar~\cite[Lemma~3.1]{Warnaar} as a limiting case of Rogers' $q$-Dougall sum, and was used by Cigler~\cite{Cigler} to simplify the proof of Bressoud's polynomial Rogers--Ramanujan identities:
+\begin{equation}\label{eq:cigler}
+\sum_{j}(-1)^jq^{\frac{j(3j-1)}2}\qb{n}{k-j}\qb{n}{k+j}=\qb nk .
+\end{equation}
+As Krattenthaler observed (see~\cite{Cigler}), it is also a limiting case of the $q$-Dixon identity. In 2015 Cigler asked on MathOverflow~\cite{MO} about the shifted weight $q^{3\binom j2}=q^{j(3j-1)/2-j}$, and conjectured
+\begin{equation}\label{eq:mo}
+\sum_{j}(-1)^jq^{3\binom j2}\qb{n}{k-j}\qb{n}{k+j}=(q^k+q^{n-k}-q^n)\qb nk .
+\end{equation}
+As far as we know the question has no answer on MathOverflow itself; a proof of \eqref{eq:mo}, with a Lean formalization, appears in an unrefereed manuscript of 2026~\cite{MOproof}. This raises a natural question: what is $\sum_j(-1)^jq^{j(3j-1)/2}z^j\qb{n}{k-j}\qb n{k+j}$ for a free parameter $z$, and in particular for $z=q^s$ with $s\in\mathbb Z$?
+
+\subsection*{Results}
+Let $\varphi_m(z)=(z;q)_m(q/z;q)_m$. This is a polynomial of degree $m$ in $z+q/z$. Our first main result answers the question in the more general setting of the $q$-Dixon sum.
+
+\begin{theorem}[$z$-deformed $q$-Dixon identity]\label{thm:A}
+For integers $a,b,c\ge0$,
+\begin{equation}\label{eq:A}
+\sum_{j}(-1)^jq^{\frac{j(3j-1)}2}z^j\qb{a+b}{a+j}\qb{b+c}{b+j}\qb{c+a}{c+j}
+=\sum_{m=0}^{\min(a,b,c)}q^{m^2}\qm{a+b+c-m}{2m,\,a-m,\,b-m,\,c-m}\varphi_m(z).
+\end{equation}
+\end{theorem}
+
+At $z=1$ only the $m=0$ term survives, and we recover the $q$-Dixon identity in the form $\sum_j(-1)^jq^{j(3j-1)/2}\qb{a+b}{a+j}\qb{b+c}{b+j}\qb{c+a}{c+j}=\qm{a+b+c}{a,b,c}$. Letting $c\to\infty$ gives the following.
+
+\begin{corollary}\label{cor:pent}
+For $0\le k\le n$,
+\[
+\sum_{j}(-1)^jq^{\frac{j(3j-1)}2}z^j\qb{n}{k-j}\qb{n}{k+j}
+=\qb nk\sum_{m=0}^{\min(k,n-k)}q^{m^2}\frac{\qb km\qb{n-k}m}{\qb{2m}m}\,\varphi_m(z).
+\]
+Consequently, for every integer $r\ge0$ and $s\in\{-r,\,r+1\}$,
+\begin{equation}\label{eq:shift}
+\sum_{j}(-1)^jq^{\frac{j(3j-1)}2+sj}\qb{n}{k-j}\qb{n}{k+j}
+=\qb nk\sum_{m=0}^{r}(-1)^mq^{\frac{3m^2-m}2-rm}\qb{r+m}{2m}\poch{q^{k-m+1}}{m}\poch{q^{n-k-m+1}}{m}.
+\end{equation}
+In particular $\qb nk$ divides the left-hand side in $\mathbb Z[q,q^{-1}]$ for every $s\in\mathbb Z$. The cases $r=0$ and $r=1$ are \eqref{eq:cigler} and \eqref{eq:mo}.
+\end{corollary}
+
+Our second result treats the sum whose summand is symmetric about $j=\frac12$ rather than about $j=0$. Put $\psi_m(t)=(qt;q)_m(q/t;q)_m$.
+
+\begin{theorem}[half-integer centre]\label{thm:B}
+For integers $a,b,c\ge0$,
+\begin{multline}\label{eq:B}
+\sum_{j}(-1)^jq^{\frac{j(3j-1)}2}z^j\qb{a+b+1}{a+j}\qb{b+c+1}{b+j}\qb{c+a+1}{c+j}\\
+=(1-qz)\sum_{m=0}^{\min(a,b,c)}q^{m(m+1)}\qm{a+b+c+1-m}{2m+1,\,a-m,\,b-m,\,c-m}\,(q^2z;q)_m\,(1/z;q)_m .
+\end{multline}
+\end{theorem}
+
+Note that $(q^2z;q)_m(1/z;q)_m=\psi_m(qz)$. At $z=1$ only the $m=0$ term survives, and \eqref{eq:B} reduces to $\sum_j(-1)^jq^{j(3j-1)/2}\qb{a+b+1}{a+j}\qb{b+c+1}{b+j}\qb{c+a+1}{c+j}=\frac{(q)_{a+b+c+1}}{(q)_a(q)_b(q)_c}$.
+
+Section~\ref{sec:mixed} shows that the remaining choices of integer shifts reduce to Theorems~\ref{thm:A} and~\ref{thm:B} (Theorem~\ref{thm:C}). Section~\ref{sec:classical} records the $q\to1$ consequences.
+
+\subsection*{Method}
+The proofs of Theorems~\ref{thm:A} and~\ref{thm:B} have three steps:
+\begin{enumerate}
+\item pair the terms $j$ and $-j$ (respectively $j$ and $1-j$);
+\item expand $z^j+(q/z)^j$ (respectively $\sum_{|i|<j}t^i$) in the basis $\varphi_m$ (respectively $\psi_m$), using explicit connection coefficients (Lemmas~\ref{lem:1} and~\ref{lem:2});
+\item interchange the order of summation.
+\end{enumerate}
+The pentagonal exponent then combines exactly with the three $q$-binomials, so that each inner sum is a terminating very-well-poised ${}_6\phi_5$ series. Jackson's formula evaluates it in closed form.
+
+\section{Jackson's summation}
+We use Jackson's terminating ${}_6\phi_5$ summation~\cite[(2.4.2), (II.21)]{GR}: for $N\ge0$,
+\begin{equation}\label{eq:jackson}
+\sum_{i=0}^{N}\frac{(\alpha;q)_i(1-\alpha q^{2i})(\beta;q)_i(\gamma;q)_i(q^{-N};q)_i}{(1-\alpha)(q;q)_i(\alpha q/\beta;q)_i(\alpha q/\gamma;q)_i(\alpha q^{N+1};q)_i}\Big(\frac{\alpha q^{N+1}}{\beta\gamma}\Big)^i
+=\frac{(\alpha q;q)_N(\alpha q/\beta\gamma;q)_N}{(\alpha q/\beta;q)_N(\alpha q/\gamma;q)_N}.
+\end{equation}
+Since $(\alpha;q)_i(1-\alpha q^{2i})/(1-\alpha)=(\alpha q;q)_{i-1}(1-\alpha q^{2i})$ for $i\ge1$, both sides are rational in $\alpha$ and regular at $\alpha=1$. Hence \eqref{eq:jackson} remains valid at $\alpha=1$, where the factor $(\alpha;q)_i(1-\alpha q^{2i})/((1-\alpha)(q;q)_i)$ becomes $1+q^i$ for $i\ge1$ and $1$ for $i=0$.
+
+We shall apply \eqref{eq:jackson} with $\alpha=q^{2m}$ or $\alpha=q^{2m+1}$, and with $\beta,\gamma,q^{-N}$ equal to $q^{-(a-m)},q^{-(b-m)},q^{-(c-m)}$ in some order. Since the series terminates naturally at $i=\min(a,b,c)-m$, the order in which the three parameters are assigned is irrelevant.
+
+\section{Two connection lemmas}
+
+Write $w=z+q/z$. Since $(1-zq^i)(1-q^{i+1}/z)=1+q^{2i+1}-q^iw$, the function $\varphi_m(z)$ is a polynomial of degree exactly $m$ in $w$, and
+\begin{equation}\label{eq:wphi}
+w\,\varphi_m=q^{-m}\big[(1+q^{2m+1})\varphi_m-\varphi_{m+1}\big].
+\end{equation}
+
+\begin{lemma}\label{lem:1}
+For $j\ge1$,
+\[
+z^j+(q/z)^j=\sum_{m=0}^{j}B(j,m)\,\varphi_m(z),\qquad
+B(j,m)=(-1)^mq^{\binom m2-m(j-1)}\,\frac{1-q^{2j}}{1-q^{j+m}}\,\frac{(q^{j-m+1};q)_{2m}}{(q;q)_{2m}} .
+\]
+In particular $B(j,0)=1+q^j$.
+\end{lemma}
+
+\begin{proof}
+Let $e_j=z^j+(q/z)^j$. Then $e_0=2$, $e_1=w$, and $e_{j+1}=w\,e_j-q\,e_{j-1}$. By \eqref{eq:wphi} and the uniqueness of the expansion in the basis $(\varphi_m)$, it suffices to check the cases $j=1,2$ directly, together with the recurrence
+\[
+B(j+1,m)=q^{-m}(1+q^{2m+1})B(j,m)-q^{1-m}B(j,m-1)-q\,B(j-1,m)\qquad(j\ge2),
+\]
+where $B(j,-1)=0$. For $m\ge1$ we have the product form
+\[
+B(j,m)=C_m\,q^{-mj}(1-q^{2j})\prod_{i=j-m+1}^{j+m-1}(1-q^i),\qquad C_m=\frac{(-1)^mq^{\binom m2+m}}{(q;q)_{2m}},
+\]
+which vanishes for $m>j$. For $m\ge2$, the four terms share the factor $C_mq^{-mj}\prod_{i=j-m+2}^{j+m-2}(1-q^i)$. After dividing it out, the recurrence becomes a polynomial identity in $q$, $Q=q^j$ and $M=q^m$, which is checked by expansion. The cases $m=1$ and $m=0$ are checked in the same way; for $m=0$ the recurrence is $1+q^{j+1}=(1+q)(1+q^j)-q(1+q^{j-1})$.
+\end{proof}
+
+For the half-integer case put $t=qz$. Then $\psi_m(t)=(qt;q)_m(q/t;q)_m$ is a polynomial of degree $m$ in $v=t+1/t$, and $v\,\psi_m=q^{-m-1}\big[(1+q^{2m+2})\psi_m-\psi_{m+1}\big]$.
+
+\begin{lemma}\label{lem:2}
+For $j\ge1$ let $h_j(t)=\sum_{i=1-j}^{j-1}t^i$. Then
+\[
+h_j(t)=\sum_{m=0}^{j-1}B'(j,m)\,\psi_m(t),\qquad
+B'(j,m)=(-1)^mq^{\binom{m+1}2-(m+1)(j-1)}\,\frac{(1-q^{2j-1})\,(q^{j-m};q)_{2m}}{(q;q)_{2m+1}} .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $h_1=1$, $h_2=v+1$, and $h_{j+1}=v\,h_j-h_{j-1}$. The rest of the argument is the same as for Lemma~\ref{lem:1}. The resulting recurrence for $B'$ is a rational identity in $q$, $Q=q^j$ and $M=q^m$, checked separately for $m=0$ and for $m\ge1$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:1} is a special case of the connection coefficients between Chebyshev-type polynomials and Askey--Wilson polynomials, and is presumably classical. We include the short proof for completeness.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:A}
+
+Write $w(j)=(-1)^jq^{j(3j-1)/2}$ and
+\[
+F(j)=\prod_{L\in\{a,b,c\}}\frac{1}{(q)_{L+j}\,(q)_{L-j}},
+\]
+with $1/(q)_{n}=0$ for $n<0$. Regrouping the six factorials in the denominator gives
+\[
+\qb{a+b}{a+j}\qb{b+c}{b+j}\qb{c+a}{c+j}=(q)_{a+b}(q)_{b+c}(q)_{c+a}\,F(j).
+\]
+Since $F(-j)=F(j)$ and $w(-j)=q^jw(j)$, pairing $j$ with $-j$ and applying Lemma~\ref{lem:1} gives
+\[
+\sum_jw(j)z^jF(j)=F(0)+\sum_{j\ge1}w(j)F(j)\,\big(z^j+(q/z)^j\big)=\sum_{m\ge0}U_m\,\varphi_m(z),
+\]
+where
+\[
+U_m=\sum_{j\ge m}w(j)B(j,m)F(j),
+\]
+and where for $m=0$ the $j=0$ term is read as $F(0)$. It remains to prove
+\begin{equation}\label{eq:Um}
+U_m=\frac{q^{m^2}(q)_{a+b+c-m}}{(q)_{2m}(q)_{a-m}(q)_{b-m}(q)_{c-m}\,(q)_{a+b}(q)_{b+c}(q)_{c+a}}\qquad(0\le m\le\min(a,b,c)).
+\end{equation}
+
+Put $j=m+i$ and $\alpha=q^{2m}$. We compute each factor of the summand as a function of $i$.
+\begin{itemize}
+\item Since $(q^{i+1};q)_{2m}/(q)_{2m}=(\alpha q;q)_i/(q)_i$, we get
+\[
+B(m+i,m)=(-1)^mq^{\binom m2-m(m-1)-mi}\,\frac{(\alpha;q)_i(1-\alpha q^{2i})}{(1-\alpha)(q;q)_i}.
+\]
+\item The identity $(q)_{L-m}/(q)_{L-m-i}=(q^{-(L-m)};q)_i(-1)^iq^{(L-m)i-\binom i2}$ gives
+\[
+F(m+i)=F(m)\prod_{L}\frac{(q^{-(L-m)};q)_i}{(q^{L+m+1};q)_i}(-1)^iq^{(L-m)i-\binom i2}.
+\]
+\item For the weight, $w(m+i)=w(m)(-1)^iq^{3\binom i2+(3m+1)i}$.
+\end{itemize}
+
+Set $\beta_L=q^{-(L-m)}$. Then $\alpha q/\beta_L=q^{L+m+1}$, so the denominators are well-poised. Collecting exponents, the $\binom i2$ terms cancel: $3\binom i2-3\binom i2=0$. The linear terms add up to $(3m+1)i-mi+(a+b+c-3m)i=(a+b+c+1-m)i$. This is exactly the ${}_6\phi_5$ argument, since $\alpha q/(\beta_a\beta_b\beta_c)=q^{a+b+c+1-m}$. The signs cancel, since $(-1)^{i}\cdot(-1)^{3i}=1$. Hence $U_m$ equals its first term $w(m)B(m,m)F(m)$ times the left-hand side of \eqref{eq:jackson}, with
+\[
+(\alpha,\beta,\gamma,q^{-N})=(q^{2m},q^{-(a-m)},q^{-(b-m)},q^{-(c-m)}).
+\]
+For $m=0$ we use \eqref{eq:jackson} at $\alpha=1$, which matches our convention for the $j=0$ term. The first term is $w(m)B(m,m)=q^{m(3m-1)/2-\binom m2}=q^{m^2}$, and Jackson's formula gives
+\[
+\frac{(q^{2m+1};q)_{c-m}(q^{a+b+1};q)_{c-m}}{(q^{a+m+1};q)_{c-m}(q^{b+m+1};q)_{c-m}}
+=\frac{(q)_{c+m}}{(q)_{2m}}\cdot\frac{(q)_{a+b+c-m}}{(q)_{a+b}}\cdot\frac{(q)_{a+m}}{(q)_{a+c}}\cdot\frac{(q)_{b+m}}{(q)_{b+c}}.
+\]
+Multiplying by $q^{m^2}F(m)=q^{m^2}\prod_L 1/((q)_{L+m}(q)_{L-m})$ yields \eqref{eq:Um}. Finally, multiplying \eqref{eq:Um} by $(q)_{a+b}(q)_{b+c}(q)_{c+a}$ gives the $q$-multinomial coefficient in \eqref{eq:A}. \qed
+
+\subsection*{Proof of Corollary~\ref{cor:pent}}
+Take $a=k$ and $b=n-k$ in \eqref{eq:A}. In the ring of formal power series in $q$, as $c\to\infty$ we have
+\[
+\qb{b+c}{b+j}\qb{c+a}{c+j}\to\frac{1}{(q)_{b+j}(q)_{a-j}}
+\qquad\text{and}\qquad
+\frac{(q)_{a+b+c-m}}{(q)_{c-m}}\to1 .
+\]
+Multiplying by $(q)_n$ gives the first formula, because $\frac{(q)_n}{(q)_{2m}(q)_{k-m}(q)_{n-k-m}}=\qb nk\qb km\qb{n-k}m/\qb{2m}m$.
+
+Now let $z=q^{-r}$. Then $(q^{-r};q)_m(q^{r+1};q)_m=(-1)^mq^{\binom m2-rm}\frac{(q)_{r+m}}{(q)_{r-m}}$, which vanishes for $m>r$. Simplifying gives \eqref{eq:shift} for $s=-r$. The case $s=r+1$ follows from the symmetry $z\mapsto q/z$. The right-hand side of \eqref{eq:shift} is visibly in $\mathbb Z[q,q^{-1}]$. \qed
+
+\section{Proof of Theorem~\ref{thm:B}}\label{sec:B}
+
+Let $F'(j)=\prod_L 1/((q)_{L+j}(q)_{L+1-j})$, so that the summand of \eqref{eq:B} equals
+\[
+(q)_{a+b+1}(q)_{b+c+1}(q)_{c+a+1}\,w(j)z^jF'(j).
+\]
+
+\subsection*{Pairing}
+We have $F'(1-j)=F'(j)$ and $w(1-j)=-q^{1-2j}w(j)$. With $t=qz$, the terms $j$ and $1-j$ with $j\ge1$ combine to
+\[
+w(j)F'(j)\,q^{-j}\,(t^j-t^{1-j})=-(1-t)\,w(j)\,q^{-j}F'(j)\,h_j(t).
+\]
+
+\subsection*{Expansion}
+By Lemma~\ref{lem:2},
+\[
+\sum_jw(j)z^jF'(j)=(1-t)\sum_mU'_m\,\psi_m(t),\qquad U'_m=-\sum_{j\ge m+1}w(j)q^{-j}B'(j,m)F'(j).
+\]
+
+\subsection*{Inner sums}
+Put $j=m+1+i$, $\alpha=q^{2m+1}$ and $\beta_L=q^{-(L-m)}$. The factor $(1-q^{2j-1})(q^{j-m};q)_{2m}/(q;q)_{2m+1}$ equals
+\[
+\frac{(\alpha;q)_i(1-\alpha q^{2i})}{(1-\alpha)(q;q)_i}.
+\] We also have $\alpha q/\beta_L=q^{L+m+2}$. The same bookkeeping as in Section~\ref{sec:A} gives total exponent $(a+b+c+2-m)i$, and $q^{a+b+c+2-m}=\alpha q/(\beta_a\beta_b\beta_c)$. The first term is $-w(m+1)q^{-m-1}B'(m+1,m)=q^{m(m+1)}$. Jackson's formula with $N=c-m$ then gives
+\[
+U'_m=\frac{q^{m(m+1)}(q)_{a+b+c+1-m}}{(q)_{2m+1}(q)_{a-m}(q)_{b-m}(q)_{c-m}\,(q)_{a+b+1}(q)_{b+c+1}(q)_{c+a+1}} .
+\]
+Here no limit $\alpha\to1$ is needed. Multiplying back and using $\psi_m(qz)=(q^2z;q)_m(1/z;q)_m$ proves \eqref{eq:B}. \qed
+
+\section{Mixed shifts}\label{sec:mixed}
+
+Consider more generally the summand $\qb{a+b+\delta_b}{a+j}\qb{b+c+\delta_c}{b+j}\qb{c+a+\delta_a}{c+j}$. Up to a constant, it equals $\prod_L 1/((q)_{L+j}(q)_{L+\delta_L-j})$. Replacing $j$ by $j+1$ (and each $L$ by $L+1$) lowers every $\delta_L$ by $2$. Hence, up to permutation, only the parity patterns $(0,0,0)$, $(1,1,1)$, $(0,0,1)$ and $(0,1,1)$ occur. The first two are Theorems~\ref{thm:A} and~\ref{thm:B}. The last two are not symmetric under any reflection $j\mapsto \kappa-j$. They reduce to the first two through the elementary relations
+\[
+\frac{1}{(q)_{L+j}(q)_{L+1-j}}=\frac{1-q^{L+1+j}}{(q)_{L+1+j}(q)_{L+1-j}},\qquad
+\frac{1}{(q)_{L+j}(q)_{L-j}}=\frac{1-q^{L+1-j}}{(q)_{L+j}(q)_{L+1-j}} ,
+\]
+together with the observation that multiplying the summand by $q^{\pm j}$ amounts to replacing $z$ by $q^{\pm1}z$. Denote by $T_{a,b,c}(z)$ the right-hand side of \eqref{eq:A}.
+
+\begin{theorem}\label{thm:C}
+For integers $a,b,c\ge0$, the following hold.
+\begin{enumerate}
+\item[(i)] Pattern $(0,0,1)$:
+\[
+(1-q^{a+c+1})\sum_j(-1)^jq^{\frac{j(3j-1)}2}z^j\qb{a+b}{a+j}\qb{b+c+1}{b+j}\qb{c+a}{c+j}
+=T_{a,b,c+1}(z)-q^{c+1}\,T_{a,b,c+1}(qz).
+\]
+\item[(ii)] Pattern $(0,1,1)$:
+\begin{multline*}
+(1-q^{a+c+1})\sum_j(-1)^jq^{\frac{j(3j-1)}2}z^j\qb{a+b+1}{a+j}\qb{b+c+1}{b+j}\qb{c+a}{c+j}\\
+=\sum_m q^{m(m+1)}\qm{a+b+c+1-m}{2m+1,a-m,b-m,c-m}\Big[(qz;q)_{m+1}(1/z;q)_m-q^{a+1}(z;q)_{m+1}(q/z;q)_m\Big].
+\end{multline*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), apply the first relation with $L=c$ and compare with the Dixon summand for $(a,b,c+1)$. The factor $(1-q^{a+c+1})$ is the ratio $(q)_{c+a+1}/(q)_{c+a}$. For (ii), apply the second relation with $L=a$, compare with the summand of Theorem~\ref{thm:B}; the factor $q^{-j}$ replaces $z$ by $z/q$, and $\chi_m(z):=(qz;q)_{m+1}(1/z;q)_m$ satisfies $\chi_m(z/q)=(z;q)_{m+1}(q/z;q)_m$.
+\end{proof}
+
+At $z=1$, part (i) gives $\sum_j(-1)^jq^{j(3j-1)/2}\qb{a+b}{a+j}\qb{b+c+1}{b+j}\qb{c+a}{c+j}=\frac{(q)_{a+b+c+1}}{(q)_a(q)_b(q)_c\,(1-q^{a+c+1})}$. Evaluations of $q$-Dixon-type series with extra integer parameters were studied systematically by Wei and Wang~\cite{WeiWang}; we have not checked whether this particular evaluation appears there.
+
+The same mechanism shows that the sum for \emph{any} integer shifts $(\delta_a,\delta_b,\delta_c)$ is a finite linear combination of $T_{a',b',c'}(q^kz)$ or of $S^{(1)}_{a',b',c'}(q^kz)$ with explicit coefficients, where $S^{(1)}$ denotes the right-hand side of \eqref{eq:B}.
+
+\section{Classical consequences}\label{sec:classical}
+
+Letting $q\to1$ in \eqref{eq:A} and \eqref{eq:B}, and using $\varphi_m(z)\to(-1)^m(1-z)^{2m}z^{-m}$, we obtain
+{\small
+\begin{align*}
+\sum_j(-1)^jz^j\binom{a+b}{a+j}\binom{b+c}{b+j}\binom{c+a}{c+j}&=\sum_m\binom{a+b+c-m}{2m,a-m,b-m,c-m}\frac{(-1)^m(1-z)^{2m}}{z^m},\\
+\sum_j(-1)^jz^j\binom{a+b+1}{a+j}\binom{b+c+1}{b+j}\binom{c+a+1}{c+j}&=(1-z)\sum_m\binom{a+b+c+1-m}{2m+1,a-m,b-m,c-m}\frac{(-1)^m(1-z)^{2m}}{z^m}.
+\end{align*}
+}
+At $z=-1$ all signs disappear. Taking $a=b=c$ and combining the two parities gives the following formula for the Franel numbers $f_N=\sum_k\binom Nk^3$.
+
+\begin{corollary}\label{cor:franel}
+With $\varepsilon=N\bmod 2$,
+\[
+f_N=(1+\varepsilon)\sum_{m=0}^{\lfloor N/2\rfloor}\frac{4^m\,(\lfloor 3N/2\rfloor-m)!}{(2m+\varepsilon)!\,(\lfloor N/2\rfloor-m)!^3}.
+\]
+\end{corollary}
+
+Similarly, Corollary~\ref{cor:pent} at $q=1$, $z=-1$ gives $\binom{2n}{2k}=\binom nk\sum_m4^m\binom km\binom{n-k}m/\binom{2m}m$.
+
+\section{Remarks}
+
+\subsection*{Limits of the method}
+One might hope to add two more $q$-binomials and use Jackson's balanced ${}_8\phi_7$ summation instead. In that setting, however, the coefficient of $mi$ in the exponent does not match the one required (it is $4$ instead of $5$). Moreover, the balancing condition $\alpha^2q=\prod\beta$ depends on $m$. Within this framework, three $q$-binomials therefore appear to be the natural limit.
+
+\subsection*{Related work and novelty}
+Identity \eqref{eq:cigler} is due to Warnaar~\cite{Warnaar}; see also~\cite{Cigler}, and~\cite{CiglerEG} for variants with an extra linear exponent $q^{kj}$ in the weight. The conjecture \eqref{eq:mo} is from~\cite{MO}, with a solution in~\cite{MOproof}. $q$-Dixon-type identities with extra integer parameters appear in~\cite{WeiWang}, and perturbed versions of the $q$-Dixon sum in~\cite{Sills}. We have not found Theorems~\ref{thm:A}--\ref{thm:C}, nor Corollary~\ref{cor:franel}, in the literature we could search. Given how classical the ingredients are, however, we make no claim of priority beyond that statement.
+
+\subsection*{Verification}
+All identities were checked as exact identities of Laurent polynomials in $z$ over $\mathbb Q(q)$:
+\begin{itemize}
+\item Theorems~\ref{thm:A} and~\ref{thm:B} for $0\le a,b,c\le4$;
+\item the symmetric form of Theorem~\ref{thm:A} for $0\le A\le B\le C\le5$;
+\item Theorem~\ref{thm:C} for $0\le a,b,c\le4$;
+\item Corollary~\ref{cor:franel} for $N<30$.
+\end{itemize}
+The recurrences in Lemmas~\ref{lem:1} and~\ref{lem:2} and the coefficient identities were verified symbolically. A Lean~4/Mathlib formalization of all results of this paper (Theorems~\ref{thm:A}--\ref{thm:C}, Corollaries~\ref{cor:pent} and~\ref{cor:franel}, the divisibility statement, and Jackson's summation itself) accompanies this draft; see Appendix~\ref{app:lean}.
+
+\appendix
+\section{Lean formalization}\label{app:lean}
+The directory \texttt{lean/} contains a Lean~4 (v4.24.0) project built on Mathlib. It compiles with \texttt{lake build}. It contains no \texttt{sorry}, and \verb|#print axioms| reports only the three standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Everything is stated over an arbitrary field $K$, with $q\ne0$ not a root of unity and $z\ne0$. $q$-binomials are defined with integer lower index and vanish outside $[0,n]$, so all sums over $j$ are finite sums over $[-R,R]$ with $R$ large.
+
+\medskip\noindent\textbf{Jackson's summation.} \eqref{eq:jackson} is stated as the \texttt{Prop} \texttt{JacksonSum q} (terminating very-well-poised ${}_6\phi_5$, the well-poised factor written as $(\alpha q;q)_{i-1}(1-\alpha q^{2i})/(q;q)_i$ so that $\alpha=1$ is allowed; the hypotheses are $\beta,\gamma\ne0$ and the non-vanishing of the denominators $1-\alpha q^s/\beta$, $1-\alpha q^s/\gamma$ ($1\le s\le N$) and $1-\alpha q^s$ ($1\le s\le 2N+1$)). It is proved in \texttt{Jackson.lean} (theorem \texttt{jacksonSum}) by a Wilf--Zeilberger argument: with $t(N,i)$ the summand, $X=\alpha q^{N+1}$, $A=(1-X/\beta)(1-X/\gamma)$ and $B=(1-X)(1-X/\beta\gamma)$, one has $A\,t(N+1,i)-B\,t(N,i)=g(N,i+1)-g(N,i)$ with $g(N,0)=0$ and
+\[
+g(N,k+1)=\frac{(\alpha q)_k(\beta)_{k+1}(\gamma)_{k+1}(q^{-N})_k}{(q)_k(\alpha q/\beta)_k(\alpha q/\gamma)_k(\alpha q^{N+2})_k}\Bigl(\frac{\alpha q^{N+1}}{\beta\gamma}\Bigr)^{k+1};
+\]
+summing over $i$ and using $g(N,N+2)=0$ gives $A\,S_{N+1}=B\,S_N$, and induction on $N$ finishes.
+
+\medskip\noindent\textbf{The corollaries.} Corollary~\ref{cor:pent} is not proved by an analytic limit. For fixed $a,b$ both sides of Theorem~\ref{thm:A} are polynomials in $x=q^c$ once $c\ge a+b$; they agree at the infinitely many points $x=q^c$, hence as polynomials, and the corollary is the value at $x=0$. The Gaussian polynomials are defined in $\mathbb Z[X]$ by the $q$-Pascal recurrence (\texttt{qbinPoly}), with $\mathrm{eval}_q=\qb nk$ and $\mathrm{eval}_1=\binom nk$. For the Franel formula, Theorems~\ref{thm:A} and~\ref{thm:B} at $z=-1$, $a=b=c=n$ become identities of integer polynomials in $q$ which hold at $q=2,3,4,\dots\in\mathbb Q$; hence they hold identically, and we evaluate at $q=1$.
+
+\medskip\noindent\textbf{What is proved.}
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}}
+\hline
+Lean name & content\\
+\hline
+\texttt{jacksonSum} & Jackson's ${}_6\phi_5$ summation \eqref{eq:jackson}\\
+\texttt{lemma1}, \texttt{lemma2} & Lemmas~\ref{lem:1} and~\ref{lem:2}\\
+\texttt{thmA}, \texttt{thmB} & Theorems~\ref{thm:A} and~\ref{thm:B}, all $a,b,c\ge0$\\
+\texttt{thmC\_i'}, \texttt{thmC\_ii'} & Theorem~\ref{thm:C}(i), (ii), all $a,b,c\ge0$\\
+\texttt{cor\_pent}, \texttt{cor\_pent'} & Corollary~\ref{cor:pent} (factorial form and the form stated above)\\
+\texttt{pent\_shift} & the shift formula \eqref{eq:shift}, $s\in\{-r,r+1\}$\\
+\texttt{pent\_dvd} & for every $s\in\mathbb Z$ there are $P\in\mathbb Z[X]$ and $e\ge0$, depending only on $n,k,s$, with $q^e\cdot(\text{LHS of \eqref{eq:shift}})=\qb nk\,P(q)$ in every field\\
+\texttt{franel} & Corollary~\ref{cor:franel}, all $N\ge0$ (over $\mathbb Q$)\\
+\texttt{thmA\_of\_jackson}, \texttt{thmB\_of\_jackson} & Theorems~\ref{thm:A}, \ref{thm:B} from the hypothesis \texttt{JacksonSum}\\
+\texttt{thmA\_111}, \dots, \texttt{thmB\_112} & small instances, proved directly\\
+\hline
+\end{tabular}
+\end{center}
+The proof of \texttt{thmA\_of\_jackson} follows \S4 exactly:
+\begin{enumerate}
+\item pair $j$ with $-j$;
+\item expand $z^j+(q/z)^j$ by Lemma~\ref{lem:1} and interchange the sums;
+\item re-index the $m$-th inner sum with $j=m+i$ and show by induction on $i$ that its terms are the first term times the terms of a ${}_6\phi_5$ with $\alpha=q^{2m}$, $\beta=q^{-(a-m)}$, $\gamma=q^{-(b-m)}$, $N=c-m$ (lemma \texttt{core});
+\item apply \texttt{JacksonSum} and simplify.
+\end{enumerate}
+The proof of \texttt{thmB\_of\_jackson} follows \S5 in the same way: it pairs $j$ with $1-j$, expands $h_j(qz)$ by Lemma~\ref{lem:2}, and applies \texttt{JacksonSum} with $\alpha=q^{2m+1}$. The term-by-term identity is proved by showing that both sides satisfy the same first-order recurrence in $i$ (lemmas \texttt{XB\_succ}, \texttt{YB\_succ}, \texttt{XB\_eq\_YB}).
+
+\medskip\noindent\textbf{What is not formalized.} Every numbered theorem, lemma and corollary is formalized. Not formalized are the side remarks of \S7: the $q\to1$ identities for general $z$ (displayed before Corollary~\ref{cor:franel}) and the formula for $\binom{2n}{2k}$ after it; also the specialisations $z=1$ (classical $q$-Dixon), which are immediate. Bibliographic claims are outside the formalization; the equation numbers (2.4.2) and (II.21) of~\cite{GR} were checked against papers that cite the second edition with these labels for this summation.
+
+\begin{thebibliography}{9}
+\bibitem{Cigler} J.~Cigler, \emph{Simple proofs of Bressoud's and Schur's polynomial versions of the Rogers--Ramanujan identities}, preprint, arXiv:math/0701802 (2007).
+\bibitem{CiglerEG} J.~Cigler, \emph{Finite $q$-identities related to well-known theorems of Euler and Gauss}, preprint, arXiv:math/0610546 (2006).
+\bibitem{MO} J.~Cigler, \emph{Some $q$-analogues of $\sum_{j=-k}^{k}(-1)^j\binom{n}{k-j}\binom{n}{k+j}=\binom nk$}, MathOverflow question 203695 (23 April 2015), \url{https://mathoverflow.net/questions/203695}.
+\bibitem{GR} G.~Gasper and M.~Rahman, \emph{Basic Hypergeometric Series}, 2nd ed., Encyclopedia of Mathematics and its Applications~96, Cambridge University Press, Cambridge, 2004.
+\bibitem{Sills} A.~V.~Sills, \emph{Disturbing the Dyson conjecture, in a generally GOOD way}, J.~Combin.\ Theory Ser.~A \textbf{113} (2006), no.~7, 1368--1380; arXiv:1812.05557.
+\bibitem{Warnaar} S.~O.~Warnaar, \emph{The generalized Borwein conjecture.~I. The Burge transform}, in: B.~C.~Berndt, K.~Ono (eds.), \emph{$q$-Series with Applications to Combinatorics, Number Theory, and Physics} (Urbana, IL, 2000), Contemp.\ Math.\ \textbf{291}, Amer.\ Math.\ Soc., Providence, RI, 2001, pp.~243--267; arXiv:math/0011220.
+\bibitem{MOproof} X.~Wang, \emph{Resolution of two $q$-binomial alternating-sum conjectures (MathOverflow 203695)}, unrefereed manuscript with Lean formalization, December 2026, GitHub repository \texttt{vexpaer/justsomepaper}.
+\bibitem{WeiWang} C.~Wei and X.~Wang, \emph{Evaluations of series of the $q$-Watson, $q$-Dixon, and $q$-Whipple type}, Discrete Math.\ Theor.\ Comput.\ Sci.\ \textbf{19} (2017), no.~1, Paper No.~19; arXiv:1307.4307.
+\end{thebibliography}
+
+\end{document}
