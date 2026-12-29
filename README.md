@@ -55,3 +55,13 @@ The scripts in `verify/` need Python 3 and SymPy, and run from inside that direc
 - `proofcheck*.py`: corollary and inner-sum identities.
 
 The other scripts are exploratory.
+
+## License
+
+- **Paper and documents:** `paper/main.tex`, `paper/main.pdf` and `定理與證明.md` are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see `LICENSE-CC-BY-4.0`.
+- **Code:** everything else, including `lean/` and `verify/`, is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0); see `LICENSE`.
+- **Mathlib:** the Lean project depends on Mathlib, which is also Apache-2.0. Mathlib is not included in this repository.
+
+## Citation
+
+See `CITATION.cff`, or use "Cite this repository" on GitHub.

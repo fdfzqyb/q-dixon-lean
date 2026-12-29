@@ -1,0 +1,31 @@
+# TODO before the first release: replace the author placeholders below
+# with the real name (and ORCID, if any). Zenodo copies them into the DOI record.
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "A z-deformation of the q-Dixon identity and finite pentagonal number identities: paper and Lean 4 formalization"
+version: 1.0.0
+authors:
+  - family-names: "FAMILY-NAME"
+    given-names: "GIVEN-NAMES"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+abstract: >-
+  A free parameter z is inserted into the symmetric q-Dixon sum with the
+  pentagonal weight (-1)^j q^{j(3j-1)/2}; the result expands in the basis
+  (z;q)_m (q/z;q)_m with q-multinomial coefficients. Consequences include
+  evaluations of finite pentagonal sums for every integer shift, divisibility
+  by [n,k], and a formula for the Franel numbers. The repository contains the
+  paper (licensed separately under CC BY 4.0, see LICENSE-CC-BY-4.0) and a complete Lean 4 / Mathlib formalization of all
+  numbered results, including Jackson's terminating 6phi5 summation
+  (Apache-2.0).
+keywords:
+  - q-Dixon identity
+  - pentagonal number theorem
+  - Jackson's 6phi5 summation
+  - basic hypergeometric series
+  - Franel numbers
+  - Lean 4
+  - Mathlib
+  - formalization
+license: Apache-2.0
+repository-code: "https://github.com/fdfzqyb/q-dixon-lean"
