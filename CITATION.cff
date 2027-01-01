@@ -1,14 +1,11 @@
-# TODO before the first release: replace the author placeholders below
-# with the real name (and ORCID, if any). Zenodo copies them into the DOI record.
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
 title: "A z-deformation of the q-Dixon identity and finite pentagonal number identities: paper and Lean 4 formalization"
 version: 1.0.0
 authors:
-  - family-names: "FAMILY-NAME"
-    given-names: "GIVEN-NAMES"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Ni"
+    given-names: "Gerard"
 abstract: >-
   A free parameter z is inserted into the symmetric q-Dixon sum with the
   pentagonal weight (-1)^j q^{j(3j-1)/2}; the result expands in the basis
