@@ -58,7 +58,7 @@ The other scripts are exploratory.
 
 ## Use of AI
 
-This research was directed by the author, Gerard Ni. The proofs and the Lean formalization were produced by Claude, an AI model developed by Anthropic. The author has reviewed the proofs and the definitions used in the Lean formalization, but has not reviewed the Lean proofs themselves. Those proofs are checked by the Lean kernel: there is no `sorry`, and only the standard axioms are used.
+This research was directed by the author, Gerard Ni. The proofs and the Lean formalization were produced by Claude, an AI model developed by Anthropic. Claude also wrote the text of the paper and carried out the literature search and the checking of references. The author has reviewed the proofs and the definitions used in the Lean formalization, but has not reviewed the Lean proofs themselves. Those proofs are checked by the Lean kernel: there is no `sorry`, and only the standard axioms are used.
 
 ## License
 
