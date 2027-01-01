@@ -16,8 +16,11 @@
 \newcommand{\poch}[2]{(#1;q)_{#2}}
 
 \title[A $z$-deformation of the $q$-Dixon identity]{A $z$-deformation of the $q$-Dixon identity\\ and finite pentagonal number identities}
-\author{[Author]}
-\date{Draft, \today}
+\author{Gerard Ni}
+\thanks{This paper is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0), \url{https://creativecommons.org/licenses/by/4.0/}. The accompanying Lean code is licensed under the Apache License 2.0; source: \url{https://github.com/fdfzqyb/q-dixon-lean}.}
+\date{Version 1.0, January 2027}
+\subjclass[2020]{Primary 05A30; Secondary 33D15, 11P84, 05A19, 68V15}
+\keywords{$q$-Dixon identity, pentagonal number theorem, Jackson's ${}_6\phi_5$ summation, Askey--Wilson basis, Franel numbers, Lean, formalization}
 
 \begin{document}
 \begin{abstract}
@@ -27,7 +30,7 @@ We insert a free parameter $z$ into the symmetric $q$-Dixon sum with the pentago
 =\sum_{m}q^{m^2}\qm{a+b+c-m}{2m,\,a-m,\,b-m,\,c-m}(z;q)_m(q/z;q)_m .
 \]
 At $z=1$ this is the $q$-Dixon identity. In the limit $c\to\infty$ it evaluates the finite pentagonal sums $\sum_j(-1)^jq^{j(3j-1)/2+sj}\qb{n}{k-j}\qb{n}{k+j}$ for every integer $s$. This contains a known finite form of Euler's pentagonal number theorem ($s=0$) and a conjecture of Cigler posted on MathOverflow ($s=-1$). We prove an analogous expansion for the ``half-integer centred'' sum $\sum_j(-1)^jq^{j(3j-1)/2}z^j\qb{a+b+1}{a+j}\qb{b+c+1}{b+j}\qb{c+a+1}{c+j}$. We also show that every other choice of integer shifts reduces to these two identities through contiguous relations. All proofs rest on Jackson's terminating ${}_6\phi_5$ summation. As $q\to1$ we obtain, among other things, the formula
-$\sum_k\binom Nk^3=(1+\varepsilon)\sum_m 4^m\frac{(\lfloor 3N/2\rfloor-m)!}{(2m+\varepsilon)!\,(\lfloor N/2\rfloor-m)!^3}$ with $\varepsilon=N\bmod 2$ for the Franel numbers.
+$\sum_k\binom Nk^3=(1+\varepsilon)\sum_m 4^m\frac{(\lfloor 3N/2\rfloor-m)!}{(2m+\varepsilon)!\,(\lfloor N/2\rfloor-m)!^3}$ with $\varepsilon=N\bmod 2$ for the Franel numbers. All of these results, together with Jackson's summation itself, are formalized in Lean~4 with Mathlib.
 \end{abstract}
 
 \maketitle
@@ -356,6 +359,9 @@ The proof of \texttt{thmA\_of\_jackson} follows \S4 exactly:
 The proof of \texttt{thmB\_of\_jackson} follows \S5 in the same way: it pairs $j$ with $1-j$, expands $h_j(qz)$ by Lemma~\ref{lem:2}, and applies \texttt{JacksonSum} with $\alpha=q^{2m+1}$. The term-by-term identity is proved by showing that both sides satisfy the same first-order recurrence in $i$ (lemmas \texttt{XB\_succ}, \texttt{YB\_succ}, \texttt{XB\_eq\_YB}).
 
 \medskip\noindent\textbf{What is not formalized.} Every numbered theorem, lemma and corollary is formalized. Not formalized are the side remarks of \S7: the $q\to1$ identities for general $z$ (displayed before Corollary~\ref{cor:franel}) and the formula for $\binom{2n}{2k}$ after it; also the specialisations $z=1$ (classical $q$-Dixon), which are immediate. Bibliographic claims are outside the formalization; the equation numbers (2.4.2) and (II.21) of~\cite{GR} were checked against papers that cite the second edition with these labels for this summation.
+
+\section*{Statement on the use of AI}
+This research was directed by the author. The proofs and the Lean formalization were produced by Claude, an AI model developed by Anthropic. Claude also wrote the text of this paper and carried out the literature search and the checking of references. The author has reviewed the proofs in this paper and the definitions used in the Lean formalization, but has not reviewed the Lean proofs themselves. Those proofs are checked by the Lean kernel; the formalization contains no \texttt{sorry}, and it uses only the standard axioms (Appendix~\ref{app:lean}).
 
 \begin{thebibliography}{9}
 \bibitem{Cigler} J.~Cigler, \emph{Simple proofs of Bressoud's and Schur's polynomial versions of the Rogers--Ramanujan identities}, preprint, arXiv:math/0701802 (2007).
